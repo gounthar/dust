@@ -22,6 +22,8 @@ jobs:
 
       - name: Setup Rust
         run: |
+          # Remove system Rust from PATH to avoid permission issues with /opt/rust
+          export PATH=$(echo "$PATH" | tr ':' '\n' | grep -v /opt/rust | tr '\n' ':' | sed 's/:$//')
           export PATH="$CARGO_HOME/bin:$PATH"
           curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain stable
           echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
